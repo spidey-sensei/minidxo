@@ -20,10 +20,18 @@ MiniDxO is a transparent, AI-powered diagnostic assistant designed to provide cl
 
 2. Backend Setup(Clone the repository)
 
+<<<<<<< HEAD
 git clone [your-repo-link]
 cd [repo-name]
 
 3. Set your API Key
 export GEMINI_API_KEY="your-api-key-here"
+=======
+- `git clone [your-repo-link]  `
+`cd [repo-name]`
+
+3. Set your API Key
+- export GEMINI_API_KEY="your-api-key-here"
+>>>>>>> 0cd0d69331ee9caf4a9f95b4a89911fab2426aae
 
 4. Install dependencies and start
