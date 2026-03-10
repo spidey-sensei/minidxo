@@ -1,0 +1,127 @@
+body, html { margin: 0; padding: 0; height: 100vh; background: #121212; color: #fff; }
+
+/* Ensure the container is strictly full-screen */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background: #121212;
+}
+
+
+.spline-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* Keeps it behind the text */
+  opacity: 0.4; 
+  filter: grayscale(0.5) blur(0.5px);
+  transition: opacity 0.5s ease;
+}
+.left-panel:hover .spline-bg {
+  opacity: 1;
+  filter: grayscale(0) blur(0px);
+}
+
+
+/* LEFT PANEL: Change justify-content to flex-end */
+.left-panel {
+  width: 45vw;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* This pushes content to the bottom */
+  border-right: 1px solid #333;
+  position: relative;
+}
+
+/* CONTENT OVERLAY: Add a small bottom margin if needed to match the top */
+.content-overlay {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  margin-bottom: 20px; /* Optional: adjust this to match your desired gap */
+}
+
+/* Ensure buttons are clickable */
+.content-overlay button {
+  pointer-events: auto;
+}
+
+.clear-button{
+  width: 10vw;
+  margin-top: 20px;
+}
+
+/* RIGHT PANEL: Takes all remaining space */
+.right-panel {
+  flex-grow: 1; /* Forces this to take every pixel of remaining space */
+  display: flex;
+  flex-direction: column;
+  background: #1e1e1e;
+}
+
+/* Instagram-style bubbles */
+.message {
+  margin: 10px 20px;
+  padding: 10px 10px;
+  border-radius: 20px;
+  max-width: 70%;
+  font-size: 0.95rem;
+}
+.message.user { background: #1a5492; align-self: flex-end;}
+.message.ai { align-self: flex-start;
+  background: rgba(40, 40, 40, 0.7);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.05); }
+
+/* Update the input area container */
+.input-area {
+  padding: 20px;
+  border-top: 1px solid #333;
+  display: flex; /* Keeps them in a row */
+  gap: 10px;     /* Adds space between input and button */
+  align-items: center;
+  height: 20px;
+}
+
+/* Force the textarea to fill all available space */
+.input-area textarea {
+  flex: 1;           /* Take all remaining width */
+  padding: 12px;
+  margin: 10px;
+  background: #2a2a2a;
+  border: solid #444;
+  color: white;
+  border-radius: 4px;
+  resize: none;      /* Prevents manual resizing that might break layout */
+  transition: all 0.2s ease;
+  border-radius: 12px; /* Softer, more modern corners */
+}
+
+/* Keep button width fixed */
+.input-area button {
+  padding: 12px 24px;
+  flex-shrink: 0;    /* Button won't shrink when space is tight */
+  border-color: #444;
+  color: white;
+  background: #333;
+  cursor: pointer;
+}
+.input-area button:hover{
+  border-color: white;
+}
+/* Ensure the chat window doesn't grow the page */
+.chat-window {
+  flex: 1;           /* Take all available vertical space */
+  overflow-y: auto;  /* Enable internal scrolling */
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Optional: Make scrollbar look clean */
+.chat-window::-webkit-scrollbar { width: 6px; }
+.chat-window::-webkit-scrollbar-thumb { background: #444; border-radius: 10px; }
