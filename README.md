@@ -19,14 +19,12 @@ MiniDxO is a transparent, AI-powered diagnostic assistant designed to provide cl
 1. Prerequisites: Ensure you have Python and Node.js installed. Get your API key from Google AI Studio.
 
 2. Backend Setup(Clone the repository)
-
-<<<<<<< HEAD
-git clone [your-repo-link]
-cd [repo-name]
+- git clone [your-repo-link]
+- cd [repo-name]
 
 3. Set your API Key
 export GEMINI_API_KEY="your-api-key-here"
-=======
+
 - `git clone [your-repo-link]  `
 `cd [repo-name]`
 
