@@ -51,9 +51,6 @@ async def chat_with_minidxo(request: ChatRequest):
             res = {"reasoning": "Initial assessment.", "ai_response": "Hello! I am MiniDxO. Please describe your main symptoms."}
         return json.dumps(res)
 
-    # Real AI call
-    for m in client.models.list():
-        print(m.name)
     try:
         conversation_memory.append({"role": "user", "content": request.user_input})
         
